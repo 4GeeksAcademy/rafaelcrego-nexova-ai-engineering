@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" width="560" height="320" fill="none">
+  <rect width="560" height="320" rx="20" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M134 166 C224 96, 336 96, 426 160" stroke="#4338CA" stroke-width="3" stroke-dasharray="8 6"/>
+  <circle cx="134" cy="166" r="14" fill="#1E1B4B"/>
+  <circle cx="134" cy="166" r="6" fill="#10B981"/>
+  <circle cx="426" cy="160" r="14" fill="#1E1B4B"/>
+  <circle cx="426" cy="160" r="6" fill="#6366F1"/>
+  <rect x="36" y="198" width="204" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="52" y="226" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Valencia, Spain</text>
+  <text x="52" y="248" fill="#334155" font-family="system-ui, -apple-system, sans-serif" font-size="12">Headquarters · Founded 2011</text>
+  <text x="52" y="270" fill="#047857" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">+34 960 123 456</text>
+  <rect x="320" y="198" width="204" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="336" y="226" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Miami, Florida</text>
+  <text x="336" y="248" fill="#334155" font-family="system-ui, -apple-system, sans-serif" font-size="12">United States Expansion Office</text>
+  <text x="336" y="270" fill="#4338CA" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">+1 305 555 0191</text>
+  <text x="280" y="54" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">Regional Presence: Spain &amp; United States</text>
+  <text x="280" y="76" text-anchor="middle" fill="#334155" font-family="system-ui, -apple-system, sans-serif" font-size="12">~120 employees serving Technology, Retail &amp; Finance</text>
+</svg>
