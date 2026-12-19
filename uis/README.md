@@ -7,6 +7,12 @@ The two main projects stored here are:
 - **`website`** — the company's public-facing web presence.
 - **`backoffice`** — the internal admin application. This is the ideal place to develop multiple solutions within a single project: authentication, people management, operations management, internal communication, and other back-office capabilities.
 
+### Applications
+
+| App | Technology | Run from the repository root |
+| --- | --- | --- |
+| [`website`](./website/README.md) | HTML, Tailwind CSS v4 (CDN), vanilla JavaScript | `npx http-server uis/website -p 3000 -a 0.0.0.0` |
+
 Organize `uis/` by **different concerns** — each subfolder covers a distinct area of the company (for example, public web vs internal operations) and includes its own technical and functional documentation.
 
 - **Main purpose**: to centralize in a single place all frontend applications that support the company's use cases.
