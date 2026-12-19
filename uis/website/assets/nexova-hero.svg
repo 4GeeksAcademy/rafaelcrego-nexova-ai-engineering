@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" fill="none">
+  <rect width="640" height="440" rx="24" fill="#0F172A"/>
+  <text x="48" y="76" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700">Nexova Talent &amp; HR Advisory</text>
+  <rect x="48" y="104" width="544" height="66" rx="12" fill="#1E293B" stroke="#334155"/>
+  <text x="68" y="149" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700">+500</text>
+  <text x="222" y="145" fill="#6EE7B7" font-family="system-ui, -apple-system, sans-serif" font-size="24">Selection processes</text>
+  <rect x="48" y="182" width="544" height="66" rx="12" fill="#1E293B" stroke="#334155"/>
+  <text x="68" y="227" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700">12 yrs</text>
+  <text x="222" y="223" fill="#A5B4FC" font-family="system-ui, -apple-system, sans-serif" font-size="24">Latin American market</text>
+  <rect x="48" y="260" width="544" height="66" rx="12" fill="#1E293B" stroke="#334155"/>
+  <text x="68" y="305" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700">ES &amp; US</text>
+  <text x="222" y="301" fill="#6EE7B7" font-family="system-ui, -apple-system, sans-serif" font-size="24">Valencia &amp; Miami</text>
+  <rect x="48" y="350" width="164" height="48" rx="24" fill="#4338CA"/>
+  <text x="130" y="382" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">Technology</text>
+  <rect x="226" y="350" width="116" height="48" rx="24" fill="#4338CA"/>
+  <text x="284" y="382" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">Retail</text>
+  <rect x="356" y="350" width="236" height="48" rx="24" fill="#4338CA"/>
+  <text x="474" y="382" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">Financial Services</text>
+</svg>
