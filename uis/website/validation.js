@@ -30,9 +30,6 @@
   const DOMAIN_LABEL_REGEX =
     /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i;
 
-  const COMPANY_INQUIRY_PATTERN =
-    /\b(hire|hiring|headhunting|outsourcing|corporate training|training services|looking for talent|contratar|servicios de formaci[oó]n|empresa)\b/i;
-
   const fields = {
     fullName: document.querySelector('#full-name'),
     email: document.querySelector('#email'),
@@ -66,11 +63,9 @@
   };
 
   const commentsCounter = document.querySelector('#comments-counter');
-  const companyInquiryNotice = document.querySelector('#company-inquiry-notice');
   const formErrorSummary = document.querySelector('#form-error-summary');
   const formSuccess = document.querySelector('#form-success');
   const clearBtn = document.querySelector('#clear-form-btn');
-  const submitBtn = document.querySelector('#submit-form-btn');
 
   const INPUT_NEUTRAL_CLASSES = ['border-slate-500', 'bg-white'];
   const INPUT_ERROR_CLASSES = ['border-red-600', 'bg-red-50/40'];
@@ -121,7 +116,8 @@
   };
 
   const setErrorText = (errorEl, message) => {
-    if (!errorEl) return;
+    // Rewriting the same text would make screen readers repeat the message.
+    if (!errorEl || errorEl.textContent === message) return;
     if (message) {
       errorEl.textContent = message;
       errorEl.classList.remove('hidden');
@@ -169,13 +165,6 @@
     commentsCounter.classList.add(
       remaining < 0 ? 'text-red-700' : 'text-slate-700'
     );
-
-    if (companyInquiryNotice) {
-      const mentionsCompanyService = COMPANY_INQUIRY_PATTERN.test(
-        fields.comments.value
-      );
-      companyInquiryNotice.classList.toggle('hidden', !mentionsCompanyService);
-    }
   };
 
   const validators = {
@@ -185,7 +174,7 @@
       const hasAtLeastTwoWords =
         words.length >= 2 &&
         words.every(
-          (word) => /\p{L}/u.test(word) && /^[\p{L}\p{M}'’.\-]+$/u.test(word)
+          (word) => /\p{L}/u.test(word) && /^[\p{L}\p{M}'’.,()\-]+$/u.test(word)
         );
 
       if (!hasAtLeastTwoWords) {
@@ -208,6 +197,7 @@
       const localPart = parts[0] || '';
       const domainPart = parts[1] || '';
       const valid =
+        !fields.email.validity.typeMismatch &&
         parts.length === 2 &&
         localPart.length > 0 &&
         localPart.length <= 64 &&
@@ -232,7 +222,8 @@
     },
 
     phone() {
-      const value = fields.phone.value.trim();
+      // Dots and repeated spaces are common separators: treat them as one space.
+      const value = fields.phone.value.trim().replace(/[\s.]+/g, ' ');
       const phoneStructureRegex =
         /^\+[1-9]\d{0,2}(?:[\s-]?\(\d{1,4}\)[\s-]?\d+(?:[\s-]\d+)*|(?:[\s-]\d+)+|\d+)$/;
       const digitsOnly = value.replace(/\D/g, '');
@@ -271,15 +262,12 @@
 
     experience() {
       const raw = fields.experience.value.trim();
-      const badInput = Boolean(fields.experience.validity?.badInput);
-      const isWholeInteger = /^\d+$/.test(raw);
-      const parsed = isWholeInteger ? Number.parseInt(raw, 10) : Number.NaN;
+      const years = Number(raw);
       const isValidNumber =
-        !badInput &&
-        isWholeInteger &&
-        Number.isInteger(parsed) &&
-        parsed >= 0 &&
-        parsed <= 50;
+        raw !== '' &&
+        !fields.experience.validity.badInput &&
+        years >= 0 &&
+        years <= 50;
 
       if (!isValidNumber) {
         setControlVisualState(fields.experience, 'error');
@@ -416,80 +404,68 @@
     },
   };
 
-  // Real-time validation bindings (input + blur / change)
-  const textControls = [
-    ['fullName', fields.fullName],
-    ['email', fields.email],
-    ['phone', fields.phone],
-    ['experience', fields.experience],
-    ['linkedin', fields.linkedin],
-    ['comments', fields.comments],
-  ];
+  // Real-time validation: a field is first checked when the user leaves it, and
+  // from then on it is re-checked on every keystroke.
+  //
+  // Showing an error moves the page. If that happened between pressing and
+  // releasing the mouse, the click would miss its target, so checks triggered by
+  // a pointer wait until the click is over.
+  const pendingChecks = new Set();
+  let pointerIsDown = false;
 
-  textControls.forEach(([key, el]) => {
-    if (!el) return;
-    el.addEventListener('input', () => {
-      if (key === 'comments') {
-        validators.comments();
-      } else if (
-        el.hasAttribute('aria-invalid') ||
-        el.value.trim().length > 0 ||
-        Boolean(el.validity?.badInput)
-      ) {
-        validators[key]();
-      }
-      refreshLiveBanners({ hideSuccess: true });
-    });
+  const flushPendingChecks = () => {
+    pendingChecks.forEach((key) => validators[key]());
+    pendingChecks.clear();
+    refreshLiveBanners();
+  };
 
-    el.addEventListener('blur', (event) => {
-      if (
-        event.relatedTarget === clearBtn ||
-        event.relatedTarget === submitBtn
-      ) {
-        return;
-      }
-      validators[key]();
-      refreshLiveBanners({ hideSuccess: false });
-    });
-  });
+  const checkOnLeave = (key) => {
+    pendingChecks.add(key);
+    if (!pointerIsDown) flushPendingChecks();
+  };
 
-  const selectControls = [
-    ['country', fields.country],
-    ['sector', fields.sector],
-    ['englishLevel', fields.englishLevel],
-  ];
+  const releasePointer = () => {
+    if (!pointerIsDown) return;
+    pointerIsDown = false;
+    setTimeout(flushPendingChecks);
+  };
 
-  selectControls.forEach(([key, el]) => {
-    if (!el) return;
+  document.addEventListener('pointerdown', () => { pointerIsDown = true; }, true);
+  ['pointerup', 'pointercancel', 'keydown'].forEach((type) =>
+    document.addEventListener(type, releasePointer, true)
+  );
+
+  ['fullName', 'email', 'phone', 'experience', 'linkedin', 'comments'].forEach(
+    (key) => {
+      const el = fields[key];
+      el.addEventListener('input', () => {
+        if (key === 'comments' || el.hasAttribute('aria-invalid')) {
+          validators[key]();
+        }
+        refreshLiveBanners({ hideSuccess: true });
+      });
+      el.addEventListener('blur', () => checkOnLeave(key));
+    }
+  );
+
+  ['country', 'sector', 'englishLevel', 'dataPolicy'].forEach((key) => {
+    const el = fields[key];
     el.addEventListener('change', () => {
       validators[key]();
       refreshLiveBanners({ hideSuccess: true });
     });
-    el.addEventListener('blur', (event) => {
-      if (
-        event.relatedTarget === clearBtn ||
-        event.relatedTarget === submitBtn
-      ) {
-        return;
-      }
-      validators[key]();
-      refreshLiveBanners({ hideSuccess: false });
-    });
+    el.addEventListener('blur', () => checkOnLeave(key));
   });
 
-  fields.availabilityRadios.forEach((radio) => {
-    radio.addEventListener('change', () => {
-      validators.availability();
-      refreshLiveBanners({ hideSuccess: true });
-    });
+  fields.availabilityGroup.addEventListener('change', () => {
+    validators.availability();
+    refreshLiveBanners({ hideSuccess: true });
   });
-
-  if (fields.dataPolicy) {
-    fields.dataPolicy.addEventListener('change', () => {
-      validators.dataPolicy();
-      refreshLiveBanners({ hideSuccess: true });
-    });
-  }
+  fields.availabilityGroup.addEventListener('focusout', (event) => {
+    if (!fields.availabilityGroup.contains(event.relatedTarget)) {
+      checkOnLeave('availability');
+    }
+  });
 
   // Form submit handling
   form.addEventListener('submit', (event) => {
@@ -550,6 +526,7 @@
 
   // Secondary Clear Form button
   const resetFormState = () => {
+    pendingChecks.clear();
     form.reset();
 
     [
