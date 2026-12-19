@@ -19,8 +19,9 @@
   - [x] `./uis/website/assets/*.svg` (`nexova-logo.svg`, `nexova-hero.svg`, `nexova-offices.svg`) & `./uis/website/README.md`.
   - [x] Independent cold audit (2 passes) and live browser QA (`375px`/`768px`/`1024px`/`1280px`, 0 console errors, 0 404s, 0 horizontal overflow) completed.
   - [x] Second independent audit (2026-12-19) and fixes: clicks no longer lost when an error message moves the form, menu anchors stop right below the sticky header, stricter email check, decimals and dotted phone numbers accepted, availability and data policy checked on leave, red focus state, readable SVG text on mobile. Official Milestone 1 briefing added as `./uis/website/BRIEFING.md`.
-  - [x] Lighthouse on the local server (2026-12-19): screenshot in `./docs/milestone-1-lighthouse.png`.
-  - [ ] Pending Codespaces Public Port `3000` preview (`npx http-server uis/website -p 3000 -a 0.0.0.0`), PR #2 review, and submission on 4Geeks campus.
+  - [x] Lighthouse mobile (2026-12-19): performance 98 on the local server (`./docs/milestone-1-lighthouse.png`) and 96-97 on the public Codespaces URL (`./docs/milestone-1-lighthouse-codespaces.png`). PageSpeed Insights only reaches the Codespaces warning page, so Lighthouse was used.
+  - [x] Codespaces public port `3000` verified with `npx http-server uis/website -p 3000 -a 0.0.0.0`.
+  - [ ] Pending PR #2 review and submission on 4Geeks campus.
 
 ## 3. What Does Not Exist Yet (Intentionally Deferred)
 - `./uis/backoffice` — Internal operations UI (planned for C07 Frontend Development with Coding Agents).
@@ -29,5 +30,5 @@
 - Root `package.json` / `pyproject.toml` workspace configuration and CI pipelines.
 
 ## 4. Planned Next Steps
-1. Verify Milestone 1 (`./uis/website`) on Codespaces Public Port `3000`, open PR #2 against `main`, and submit on 4Geeks campus.
+1. Submit Milestone 1 (`./uis/website`, PR #2) on 4Geeks campus and merge it into `main` once approved.
 2. Advance into **C03 — Command Line, Git and GitHub** and **C04 — Personal assistants with OpenClaw** following `./AGENTS.md`.
