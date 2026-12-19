@@ -1,17 +1,30 @@
-# Nexova — Public Corporate Website (`uis/website/`)
+# Nexova public website
 
-Static public-facing website and talent registration form for **Nexova** built for **Milestone 1 (C02 — Web UI Fundamentals with Tailwind)** inside `4GeeksAcademy/rafaelcrego-nexova-ai-engineering`.
+A landing page that explains what Nexova does, and a form for professionals who want to join its talent pool. Built for Milestone 1.
 
-## Files
-- `index.html` — Semantic HTML5 landing page styled exclusively with Tailwind CSS v4 CDN (`@tailwindcss/browser@4`, zero custom CSS), exact section order from the Milestone 1 briefing (`Header` → `Hero` → `Services` → `Why Nexova` → `Contact` → `Footer`), official contact info (`contacto@nexova.com`, `+34 960 123 456`, `+1 305 555 0191`), and Schema.org JSON-LD (`Organization`).
-- `application.html` — Accessible **Talent Registration Form** for active/passive candidates with all 11 fields from the Milestone 1 briefing, `<fieldset>`/`<legend>`, `<label for>`, visible company inquiry restriction banner, live character counter, submit button, and secondary Clear Form button.
-- `validation.js` — Vanilla ES6 real-time validation (`input`/`blur`/`change`/`submit`) implementing all domain rules, exact literal error messages, exact simulated success message, accessible focus/banner handling, and full Clear Form reset.
-- `BRIEFING.md` — Official Milestone 1 briefing, copied unmodified from the 4Geeks syllabus. It is the source of every text, field and message on this site. The root `BRIEFING.md` is the general company briefing from Milestone 0 and stays untouched.
-- `assets/*.svg` — Lightweight local SVG assets (`nexova-logo.svg`, `nexova-hero.svg`, `nexova-offices.svg`) with fixed `width`/`height` for zero layout shift (CLS = 0).
+Until now candidates sent their CV by email, each one in a different way. The form asks everyone for the same eleven things, so the selection team can compare them. It is a first version: the data is checked but not sent anywhere.
 
-## Run Locally or in GitHub Codespaces (Port 3000)
-From the repository root (keeping root `BRIEFING.md` untouched):
+## Run it
+
+From the root of the repository:
+
 ```bash
 npx http-server uis/website -p 3000 -a 0.0.0.0
 ```
-In GitHub Codespaces, open the **Ports** tab, set port **3000** visibility to **Public**, open the preview URL, and audit performance with PageSpeed Insights (or Chrome DevTools Lighthouse, target ≥ 80 / ideal > 90).
+
+In GitHub Codespaces, open the **Ports** tab and set port 3000 to **Public** to share it.
+
+## Files
+
+- `index.html`: landing page, with the company data for search engines (Schema.org).
+- `application.html`: the registration form.
+- `validation.js`: checks the form and shows the messages.
+- `assets/`: logo and two illustrations.
+- `BRIEFING.md`: the official briefing for this milestone, unmodified. Texts, fields and messages come from it. The `BRIEFING.md` in the root is the general one for the company.
+
+The reasons behind each decision are in [the plan](../../plans/plan-milestone-1-website.md).
+
+## Limits
+
+- The styles come from the Tailwind CDN, so the page needs an internet connection.
+- The site is only in English.
