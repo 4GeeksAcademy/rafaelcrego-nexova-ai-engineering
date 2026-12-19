@@ -1,6 +1,6 @@
 # Progress — Nexova Solutions AI Engineering Monorepo
 
-> Last verified against `https://github.com/4GeeksAcademy/rafaelcrego-nexova-ai-engineering` and `learn.4geeks.com` (`spain-aie-pt-7`) on **2026-12-03**.
+> Last verified against `https://github.com/4GeeksAcademy/rafaelcrego-nexova-ai-engineering` and `learn.4geeks.com` (`spain-aie-pt-7`) on **2026-12-19**.
 
 ## 1. Completed Milestones
 - **Milestone 0 — Choose Your Company (C01-M1):** **Completed & Approved** ✅
@@ -18,7 +18,9 @@
   - [x] `./uis/website/application.html` & `./uis/website/validation.js` — Accessible 11-field Talent Registration Form for active/passive candidates with company inquiry restriction notice, exact briefing error/success messages, real-time Vanilla ES6 validation, and working Clear Form reset.
   - [x] `./uis/website/assets/*.svg` (`nexova-logo.svg`, `nexova-hero.svg`, `nexova-offices.svg`) & `./uis/website/README.md`.
   - [x] Independent cold audit (2 passes) and live browser QA (`375px`/`768px`/`1024px`/`1280px`, 0 console errors, 0 404s, 0 horizontal overflow) completed.
-  - [ ] Pending Codespaces Public Port `3000` preview (`npx http-server uis/website -p 3000 -a 0.0.0.0`), PageSpeed/Lighthouse screenshot (≥ 80), PR #2 review, and submission on 4Geeks campus.
+  - [x] Second independent audit (2026-12-19) and fixes: clicks no longer lost when an error message moves the form, menu anchors stop right below the sticky header, stricter email check, decimals and dotted phone numbers accepted, availability and data policy checked on leave, red focus state, readable SVG text on mobile. Official Milestone 1 briefing added as `./uis/website/BRIEFING.md`.
+  - [x] Lighthouse on the local server (2026-12-19): screenshot in `./docs/milestone-1-lighthouse.png`.
+  - [ ] Pending Codespaces Public Port `3000` preview (`npx http-server uis/website -p 3000 -a 0.0.0.0`), PR #2 review, and submission on 4Geeks campus.
 
 ## 3. What Does Not Exist Yet (Intentionally Deferred)
 - `./uis/backoffice` — Internal operations UI (planned for C07 Frontend Development with Coding Agents).
@@ -27,5 +29,5 @@
 - Root `package.json` / `pyproject.toml` workspace configuration and CI pipelines.
 
 ## 4. Planned Next Steps
-1. Verify Milestone 1 (`./uis/website`) on Codespaces Public Port `3000`, capture PageSpeed Insights / Chrome Lighthouse performance screenshot (≥ 80), open PR #2 against `main`, and submit on 4Geeks campus.
+1. Verify Milestone 1 (`./uis/website`) on Codespaces Public Port `3000`, open PR #2 against `main`, and submit on 4Geeks campus.
 2. Advance into **C03 — Command Line, Git and GitHub** and **C04 — Personal assistants with OpenClaw** following `./AGENTS.md`.
